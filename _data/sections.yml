@@ -45,3 +45,12 @@
   bg: "#dcd9fb"
   ink: "#2b2a78"
   icon: bulb
+
+- key: achievements
+  title: Achievements
+  url: /achievements/
+  label: Things I'm proud of
+  blurb: Milestones, awards and things I've worked hard for.
+  bg: "#fbd3e4"
+  ink: "#7a1f4b"
+  icon: star
