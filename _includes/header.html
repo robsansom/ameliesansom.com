@@ -1,0 +1,13 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}">amélie</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+      {%- for s in site.data.sections %}
+      <a href="{{ s.url | relative_url }}"{% if page.url == s.url or page.category == s.key or page.section == s.key %} aria-current="page"{% endif %}>{{ s.title }}</a>
+      {%- endfor %}
+    </nav>
+    <a class="btn btn--dark btn--sm site-header__cta" href="{{ '/about/' | relative_url }}">About me</a>
+  </div>
+</header>

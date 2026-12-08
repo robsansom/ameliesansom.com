@@ -1,0 +1,12 @@
+{%- assign b = include.book -%}
+<li class="book book--{{ b.status }}">
+  {%- if b.series %}<span class="book__series">{{ b.series }}</span>{% endif %}
+  <h4 class="book__title">{{ b.title }}</h4>
+  <span class="book__author">{{ b.author }}</span>
+  {%- if b.rating %}
+  {%- assign stars = b.rating | plus: 0 %}
+  <span class="book__rating" aria-label="{{ stars }} out of 5">{% for i in (1..5) %}{% if i <= stars %}★{% else %}<span class="book__rating-off">★</span>{% endif %}{% endfor %}</span>
+  {%- endif %}
+  {%- if b.note %}<p class="book__note">{{ b.note }}</p>{% endif %}
+  {%- if b.review %}<a class="book__link" href="{{ b.review | relative_url }}">Read my thoughts →</a>{% endif %}
+</li>

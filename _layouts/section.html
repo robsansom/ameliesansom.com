@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign sec = site.data.sections | where: "key", page.section | first -%}
+{%- assign posts = site.posts | where: "category", page.section -%}
+<section class="wrap page-hero">
+  <div class="page-hero__panel" style="--tint: {{ sec.bg }}; --tint-ink: {{ sec.ink }};">
+    <div class="page-hero__icon">{% include icon.html name=sec.icon %}</div>
+    <span class="pill pill--white">{{ sec.label }}</span>
+    <h1>{{ sec.title }}</h1>
+    <p class="lede">{{ sec.blurb }}</p>
+  </div>
+</section>
+
+{{ content }}
+
+<section class="wrap section">
+  <span class="pill">Posts</span>
+  {%- assign default_heading = "Everything in " | append: sec.title -%}
+  <h2 class="section__title">{{ sec.posts_heading | default: default_heading }}</h2>
+  {%- if posts.size > 0 %}
+  <div class="grid grid--cards">
+    {%- for post in posts %}
+    {% include post-card.html post=post %}
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="empty">Nothing here yet. The first post is on its way.</p>
+  {%- endif %}
+</section>

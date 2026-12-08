@@ -1,0 +1,76 @@
+---
+layout: default
+title: Home
+---
+{%- assign reading = site.data.books | where: "status", "reading" | first -%}
+<section class="wrap hero">
+  <div class="hero__panel">
+    <span class="pill pill--white">Amélie's corner of the internet</span>
+    <h1>Hi, I'm Amélie. Welcome in.</h1>
+    <p class="lede">This is my space for writing about the things I'm into, the things I've made, and whatever else is on my mind. Have a look around.</p>
+    <div class="actions">
+      <a class="btn btn--dark" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      <a class="btn btn--light" href="{{ '/about/' | relative_url }}">About me</a>
+    </div>
+    {%- if reading %}
+    <a class="hero__now" href="{{ '/books/' | relative_url }}">
+      <small>Reading now</small>
+      <strong>{{ reading.title }}</strong>
+      <span>{{ reading.author }}</span>
+    </a>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <span class="pill">Latest</span>
+  <div class="section__head">
+    <h2 class="section__title">Fresh from the blog</h2>
+    <a class="btn btn--ghost btn--sm" href="{{ '/blog/' | relative_url }}">All posts →</a>
+  </div>
+  {%- if site.posts.size > 0 %}
+  <div class="grid grid--cards">
+    {%- for post in site.posts limit: 3 %}
+    {% include post-card.html post=post %}
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="empty">No posts yet. The first one is on its way.</p>
+  {%- endif %}
+</section>
+
+<section class="wrap section">
+  <span class="pill">Explore</span>
+  <h2 class="section__title">Find your way around</h2>
+  <div class="grid grid--sections">
+    {%- for s in site.data.sections %}
+    {%- assign count = site.posts | where: "category", s.key | size %}
+    <a class="section-card" href="{{ s.url | relative_url }}" style="--card-bg: {{ s.bg }}; --card-ink: {{ s.ink }};">
+      <div class="section-card__media">
+        <span class="pill pill--glass">{{ s.label }}</span>
+        {% include icon.html name=s.icon %}
+      </div>
+      <div class="section-card__row">
+        <span class="section-card__badge">{% include icon.html name=s.icon %}</span>
+        <div class="section-card__text">
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.blurb }}</p>
+        </div>
+        <span class="section-card__count">{{ count }} {% if count == 1 %}post{% else %}posts{% endif %}</span>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="band">
+    <span class="pill">Bookshelf</span>
+    <h2>Looking for something to read?</h2>
+    <p>Everything I've read, what I'm reading right now, and what I thought of them.</p>
+    <div class="actions">
+      <a class="btn btn--white" href="{{ '/books/' | relative_url }}">See my bookshelf</a>
+      <a class="btn btn--smoke" href="{{ '/about/' | relative_url }}">About me</a>
+    </div>
+  </div>
+</section>

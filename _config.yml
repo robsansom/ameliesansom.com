@@ -1,0 +1,45 @@
+title: Amélie
+tagline: Books, myths, science and a bit of style
+description: Amélie's corner of the internet. Books, Greek myths, chemistry, style and everything in between.
+url: "https://ameliesansom.com"
+baseurl: ""
+lang: en-GB
+timezone: Europe/London
+
+# Keep this false until Amélie is happy for Google and others to list the site.
+# While false, every page tells search engines not to index it.
+allow_search_engines: false
+
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

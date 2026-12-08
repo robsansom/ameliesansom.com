@@ -1,0 +1,48 @@
+---
+layout: section
+section: books
+title: Books
+---
+{%- assign reading = site.data.books | where: "status", "reading" -%}
+{%- assign read = site.data.books | where: "status", "read" -%}
+{%- assign want = site.data.books | where: "status", "want" -%}
+{%- assign this_year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign read_this_year = read | where: "year", this_year -%}
+
+<section class="wrap section shelf-wrap">
+  <span class="pill">Bookshelf</span>
+  <h2 class="section__title">My shelf</h2>
+
+  <div class="shelf-stats">
+    <div class="stat"><strong>{{ read.size }}</strong><span>books read</span></div>
+    <div class="stat"><strong>{{ read_this_year.size }}</strong><span>read in {{ this_year }}</span></div>
+    <div class="stat"><strong>{{ want.size }}</strong><span>on the to-read pile</span></div>
+  </div>
+
+  <div class="shelf">
+    <h3 class="shelf__title">Reading now</h3>
+    {%- if reading.size > 0 %}
+    <ul class="books">{% for book in reading %}{% include book.html book=book %}{% endfor %}</ul>
+    {%- else %}
+    <p class="empty">Nothing on the go right now.</p>
+    {%- endif %}
+  </div>
+
+  <div class="shelf">
+    <h3 class="shelf__title">Read</h3>
+    {%- if read.size > 0 %}
+    <ul class="books">{% for book in read %}{% include book.html book=book %}{% endfor %}</ul>
+    {%- else %}
+    <p class="empty">The first finished book goes here.</p>
+    {%- endif %}
+  </div>
+
+  <div class="shelf">
+    <h3 class="shelf__title">Want to read</h3>
+    {%- if want.size > 0 %}
+    <ul class="books">{% for book in want %}{% include book.html book=book %}{% endfor %}</ul>
+    {%- else %}
+    <p class="empty">No books on the pile yet.</p>
+    {%- endif %}
+  </div>
+</section>

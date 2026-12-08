@@ -1,0 +1,23 @@
+# Amélie's bookshelf. Add a book by copying one of the blocks below.
+#
+# title:   the book's title
+# author:  who wrote it
+# status:  reading | read | want
+# series:  optional, the series it belongs to
+# year:    the year you finished it (for "read" books)
+# rating:  optional, 1 to 5
+# note:    optional, one short line about it
+# review:  optional, the address of a post about it, e.g. /posts/my-review/
+#
+# These three are examples to get the shelf started. Replace them with your own.
+- title: Pride and Prejudice
+  author: Jane Austen
+  status: want
+
+- title: Jane Eyre
+  author: Charlotte Brontë
+  status: want
+
+- title: Little Women
+  author: Louisa May Alcott
+  status: want

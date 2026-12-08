@@ -1,0 +1,47 @@
+# The sections of the site. These four are just starters: rename them, delete them, add your own.
+#
+# Each section needs:
+#   key    a short id, used by posts as `category: <key>`
+#   title  the name shown in the menu
+#   url    the page address (also create a page file for it, see README)
+#   label  the small tag shown on its page and card
+#   blurb  one line describing it
+#   bg/ink the card colour and the text/icon colour on top of it
+#   posts_heading  optional, the heading above this section's posts
+#   icon   one of: pen, star, spark, book, bulb, sun, flask, hanger, temple, heart, camera
+- key: journal
+  title: Journal
+  url: /journal/
+  label: Day to day
+  blurb: Thoughts, updates and whatever's going on.
+  bg: "#fbdccc"
+  ink: "#7a3412"
+  icon: pen
+
+- key: books
+  title: Books
+  url: /books/
+  label: What I'm reading
+  blurb: Books I've read, what I'm reading now, and what I thought.
+  posts_heading: My thoughts on books
+  bg: "#fbe38e"
+  ink: "#5c4300"
+  icon: book
+
+- key: projects
+  title: Projects
+  url: /projects/
+  label: Things I've made
+  blurb: Stuff I've made, built or worked on.
+  bg: "#c8eedf"
+  ink: "#0f5a43"
+  icon: spark
+
+- key: notes
+  title: Notes
+  url: /notes/
+  label: Worth remembering
+  blurb: Things I've learned and want to keep.
+  bg: "#dcd9fb"
+  ink: "#2b2a78"
+  icon: bulb

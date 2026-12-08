@@ -1,0 +1,27 @@
+---
+layout: default
+title: Blog
+description: Every post, newest first.
+---
+<section class="wrap page-hero">
+  <div class="page-hero__panel" style="--tint: #fbdccc; --tint-ink: #7a3412;">
+    <span class="pill pill--white">The blog</span>
+    <h1>Everything I've written</h1>
+    <p class="lede">Every post, newest first. Pick a section to narrow it down.</p>
+  </div>
+</section>
+
+<section class="wrap section" style="margin-top: 40px;">
+  <ul class="chips" aria-label="Sections">
+    <li><a class="chip" href="{{ '/blog/' | relative_url }}" aria-current="page">All posts</a></li>
+    {%- for s in site.data.sections %}
+    <li><a class="chip" href="{{ s.url | relative_url }}"><span class="chip__dot" style="--dot: {{ s.ink }};"></span>{{ s.title }}</a></li>
+    {%- endfor %}
+  </ul>
+
+  <div class="grid grid--cards" style="margin-top: 40px;">
+    {%- for post in site.posts %}
+    {% include post-card.html post=post %}
+    {%- endfor %}
+  </div>
+</section>

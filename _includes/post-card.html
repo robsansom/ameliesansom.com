@@ -1,0 +1,16 @@
+{%- assign sec = site.data.sections | where: "key", include.post.category | first -%}
+<a class="post-card" href="{{ include.post.url | relative_url }}">
+  <div class="post-card__media" style="--card-bg: {{ sec.bg | default: '#f0f2f5' }}; --card-ink: {{ sec.ink | default: '#111111' }};">
+    {%- if include.post.image %}
+    <img src="{{ include.post.image | relative_url }}" alt="" loading="lazy">
+    {%- else %}
+    {% include icon.html name=sec.icon %}
+    {%- endif %}
+    {%- if sec %}<span class="pill pill--glass">{{ sec.title }}</span>{% endif %}
+  </div>
+  <div class="post-card__body">
+    <h3>{{ include.post.title }}</h3>
+    <p>{{ include.post.description | default: include.post.excerpt | strip_html | strip_newlines | truncate: 120 }}</p>
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %B %Y" }}</time>
+  </div>
+</a>
