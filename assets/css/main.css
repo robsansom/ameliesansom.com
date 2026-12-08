@@ -272,7 +272,13 @@ h2,
   padding: clamp(48px, 9vw, 112px) clamp(24px, 6vw, 72px);
 }
 
-.hero__panel h1 { max-width: 11em; }
+.hero__panel h1 { max-width: none; }
+.hero__panel h1 .line { display: block; }
+
+/* Keep each line of the hero heading on one line on phones */
+@media (max-width: 600px) {
+  .hero__panel h1 { font-size: min(44px, calc(10.8vw - 9px)); }
+}
 
 
 /* "Reading now" card in the homepage hero. Only appears when a book has status: reading */
